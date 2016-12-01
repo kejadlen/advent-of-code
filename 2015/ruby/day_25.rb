@@ -12,4 +12,3 @@ end
 puts value
 
 __END__
-Enter the code at row 2981, column 3075.
