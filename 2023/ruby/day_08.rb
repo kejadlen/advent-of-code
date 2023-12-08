@@ -23,8 +23,4 @@ p steps.("AAA", /ZZZ/)
 # part two
 nodes = network.keys.select { _1.end_with?(?A) }
 node_steps = nodes.map { steps.(_1, /Z$/) }
-p node_steps
-  .map { Prime.prime_division(_1).to_h }
-  .inject {|acc, fac| acc.merge(fac) {|_,old,new| [old, new].max}}
-  .map { _1**_2 }
-  .inject(:*)
+p node_steps.inject(1, :lcm)
