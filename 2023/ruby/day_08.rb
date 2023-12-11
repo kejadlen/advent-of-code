@@ -1,5 +1,3 @@
-require "prime"
-
 instructions, network = ARGF.read.split("\n\n")
 
 network = network
