@@ -7,10 +7,9 @@ Records ← ⊜(⊜⋕≠@ .)≠@\n. Raw
 
 IsSafe ← /×∨∩(×⊃(>0|<4) ≡(-°⊟)◫2) ⟜⇌
 
-# part one
-/+ ≡IsSafe Records
+Part₁ ← /+ ≡IsSafe Records
 
-Dampened ← ≡°¤ ⊞(⍜↻(↘1)) ⊙¤ ⊸(⇡⧻)
+Dampened ← ≡(⍜↻(↘1)) ⊃(⇡⧻)¤
+Part₂    ← /+ ≡(/∨≡IsSafe Dampened) Records
 
-# part two
-/+ ≡(/∨≡IsSafe Dampened) Records
+⊂⊃Part₁Part₂
