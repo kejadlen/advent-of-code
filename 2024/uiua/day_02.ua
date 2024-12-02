@@ -9,7 +9,7 @@ IsSafe ← /×∨∩(×⊃≥₁≤₃ ≡(-°⊟)◫₂) ⟜⇌
 
 Part₁ ← /+ ≡IsSafe Records
 
-Dampened ← ≡(⍜↻↘₁) ⊃(⇡⧻)¤
+Dampened ← ≡(⍜↻↘₁) ⊙¤°⊏
 Part₂    ← /+ ≡(/∨≡IsSafe Dampened) Records
 
 ⊂⊃Part₁Part₂
