@@ -5,7 +5,7 @@ Raw ←
 
 Records ← ⊜(⊜⋕≠@ .)≠@\n. Raw
 
-IsSafe ← ∨∩(¬∈:0 =2+⊃(>0)(<4) ≡(-°⊟)◫2) ⟜⇌
+IsSafe ← /×∨∩(×⊃(>0|<4) ≡(-°⊟)◫2) ⟜⇌
 
 # part one
 /+ ≡IsSafe Records
