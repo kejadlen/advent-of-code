@@ -5,11 +5,11 @@ Raw ←
 
 Records ← ⊜(⊜⋕≠@ .)≠@\n. Raw
 
-IsSafe ← /×∨∩(×⊃(>0|<4) ≡(-°⊟)◫2) ⟜⇌
+IsSafe ← /×∨∩(×⊃≥₁≤₃ ≡(-°⊟)◫₂) ⟜⇌
 
 Part₁ ← /+ ≡IsSafe Records
 
-Dampened ← ≡(⍜↻(↘1)) ⊃(⇡⧻)¤
+Dampened ← ≡(⍜↻↘₁) ⊃(⇡⧻)¤
 Part₂    ← /+ ≡(/∨≡IsSafe Dampened) Records
 
 ⊂⊃Part₁Part₂
