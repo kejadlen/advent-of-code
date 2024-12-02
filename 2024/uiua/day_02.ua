@@ -13,4 +13,4 @@ IsSafe ← /×∨∩(×⊃(>0|<4) ≡(-°⊟)◫2) ⟜⇌
 Dampened ← ≡°¤ ⊞(⍜↻(↘1)) ⊙¤ ⊸(⇡⧻)
 
 # part two
-/+ ≡(/∨∨⊃IsSafe(/∨≡IsSafe Dampened)) Records
+/+ ≡(/∨≡IsSafe Dampened) Records
