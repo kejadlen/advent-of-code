@@ -4,7 +4,7 @@ $
 ⊜∘≠@\n.
 Input ←
 
-Search ← /+♭≡(◇⌕) ♭≡[⍥₃⊸(⍉⇌)] ⊙¤
+Search ← /+♭≡◇⌕ ♭≡[⍥₃⊸(⍉⇌)] ⊙¤
 
 Diagonal ← ≡⊏×⟜⊞=.+₁⇡⟜↯4 "\WXMAS"
 Part₁    ← Search {Diagonal ¤"XMAS"}
