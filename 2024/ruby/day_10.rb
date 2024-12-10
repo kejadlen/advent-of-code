@@ -26,10 +26,14 @@ def trails(map, head)
   end
 
   finished
-    .select { _1.length > 2 && map.fetch(_1.last) == 9 }
+    .select { map.fetch(_1.last) == 9 }
     .uniq
 end
 
+# part one
+pp trailheads.sum { trails(map, _1).map(&:last).uniq.length }
+
+# part two
 pp trailheads.sum { trails(map, _1).length }
 
 __END__
