@@ -1,17 +1,13 @@
-buttons = DATA.read.scan(/\[(.*?)\]/).flatten.map {|button|
+buttons = DATA.read.scan(/\[((?~\]))/).flatten.map {|button|
   case
-  when button =~ /^(\d)$/
-    i = $1.to_i
-    ->(v) { "#{v}#{i}".to_i }
-  when button =~ /^\*(\d)$/
-    i = $1.to_i
-    ->(v) { v * i }
-  when button =~ /^\/(\d)$/
-    i = $1.to_i
-    ->(v) { v / i }
-  when button =~ /^(\d)->(\d)$/
-    a, b = [$1, $2]
-    ->(v) { v.to_s.gsub(a, b).to_i }
+  when m = button.match(/^(\d)$/)
+    ->(v) { "#{v}#{m[1]}".to_i }
+  when m = button.match(/^\*(\d)$/)
+    ->(v) { v * m[1].to_i }
+  when m = button.match(/^\/(\d)$/)
+    ->(v) { v / m[1].to_i }
+  when m = button.match(/^(\d)->(\d)$/)
+    ->(v) { v.to_s.gsub(m[1], m[2]).to_i }
   when button == "oct"
     ->(v) { v.to_s(8).to_i }
   when button == "bksp"
