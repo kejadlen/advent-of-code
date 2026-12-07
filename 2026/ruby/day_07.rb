@@ -15,28 +15,26 @@ instructions = DATA.read.lines(chomp: true).map {|line|
   end
 }
 
-vars = instructions
-  .flat_map {|i| i[1..].select { it =~ /^[A-Z]+$/ }}
-  .to_h { [it, [Z3::Real("#{it}_x"), Z3::Real("#{it}_y")]] }
+vars = Hash.new {|h,k| h[k] = [Z3::Real("#{k}_x"), Z3::Real("#{k}_y")]}
 
 solver = Z3::Solver.new
 instructions.each do |instruction|
   case instruction.shift
   when :at
     loc, x, y = instruction
-    loc = vars.fetch(loc)
+    loc = vars[loc]
 
     solver.assert(loc[0] == x.to_i)
     solver.assert(loc[1] == y.to_i)
   when :delta
     loc, dx, dy, from = instruction
-    loc = vars.fetch(loc)
-    from = vars.fetch(from)
+    loc = vars[loc]
+    from = vars[from]
 
     solver.assert(loc[0] - dx.to_i == from[0])
     solver.assert(loc[1] - dy.to_i == from[1])
   when :between
-    loc, a, b = instruction.map { vars.fetch(it) }
+    loc, a, b = instruction.map { vars[it] }
 
     solver.assert(loc[0] == ((a[0] + b[0]) / 2))
     solver.assert(loc[1] == ((a[1] + b[1]) / 2))
