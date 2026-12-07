@@ -1,27 +1,52 @@
-locations = DATA.read.lines(chomp: true).each.with_object({}) {|line, h|
+require "z3"
+
+solver = Z3::Solver.new
+
+instructions = DATA.read.lines(chomp: true).map {|line|
   case
   when m = line.match(/([A-Z]+) is at (\d+),(\d+)/)
-    loc, x, y = m.captures
-    h[loc] = ->(*) {
-      [x, y].map(&:to_i)
-    }
+    [:at, *m.captures]
   when m = line.match(/([A-Z]+) is ([-+]\d+),([-+]\d+) from ([A-Z]+)/)
-    loc, dx, dy, from = m.captures
-    h[loc] = ->(l) {
-      l.fetch(from)[l].zip([dx, dy].map(&:to_i)).map { _1 + _2 }
-    }
+    [:delta, *m.captures]
   when m = line.match(/([A-Z]+) is between ([A-Z]+) and ([A-Z]+)/)
-    loc, a, b = m.captures
-    h[loc] = ->(l) {
-      ax, ay = l.fetch(a)[l]
-      bx, by = l.fetch(b)[l]
-      [(ax + bx) / 2, (ay + by) / 2]
-    }
+    [:between, *m.captures]
   else
     fail
   end
 }
 
-pp locations.fetch("SHOVEL")[locations]
+vars = instructions
+  .flat_map {|i| i[1..].select { it =~ /^[A-Z]+$/ }}
+  .to_h { [it, [Z3::Real("#{it}_x"), Z3::Real("#{it}_y")]] }
+
+solver = Z3::Solver.new
+instructions.each do |instruction|
+  case instruction.shift
+  when :at
+    loc, x, y = instruction
+    loc = vars.fetch(loc)
+
+    solver.assert(loc[0] == x.to_i)
+    solver.assert(loc[1] == y.to_i)
+  when :delta
+    loc, dx, dy, from = instruction
+    loc = vars.fetch(loc)
+    from = vars.fetch(from)
+
+    solver.assert(loc[0] - dx.to_i == from[0])
+    solver.assert(loc[1] - dy.to_i == from[1])
+  when :between
+    loc, a, b = instruction.map { vars.fetch(it) }
+
+    solver.assert(loc[0] == ((a[0] + b[0]) / 2))
+    solver.assert(loc[1] == ((a[1] + b[1]) / 2))
+  else
+    fail
+  end
+end
+
+fail unless solver.satisfiable?
+
+pp solver.model.to_h { [_1.to_s, _2] }.select { _1.start_with?("X_") }
 
 __END__
