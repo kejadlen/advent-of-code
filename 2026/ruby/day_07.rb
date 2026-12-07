@@ -2,39 +2,26 @@ require "z3"
 
 solver = Z3::Solver.new
 
-instructions = DATA.read.lines(chomp: true).map {|line|
-  case
-  when m = line.match(/([A-Z]+) is at (\d+),(\d+)/)
-    [:at, *m.captures]
-  when m = line.match(/([A-Z]+) is ([-+]\d+),([-+]\d+) from ([A-Z]+)/)
-    [:delta, *m.captures]
-  when m = line.match(/([A-Z]+) is between ([A-Z]+) and ([A-Z]+)/)
-    [:between, *m.captures]
-  else
-    fail
-  end
-}
-
 vars = Hash.new {|h,k| h[k] = [Z3::Real("#{k}_x"), Z3::Real("#{k}_y")]}
 
 solver = Z3::Solver.new
-instructions.each do |instruction|
-  case instruction.shift
-  when :at
-    loc, x, y = instruction
+DATA.read.lines(chomp: true).each do |line|
+  case
+  when m = line.match(/([A-Z]+) is at (\d+),(\d+)/)
+    loc, x, y = m.captures
     loc = vars[loc]
 
     solver.assert(loc[0] == x.to_i)
     solver.assert(loc[1] == y.to_i)
-  when :delta
-    loc, dx, dy, from = instruction
+  when m = line.match(/([A-Z]+) is ([-+]\d+),([-+]\d+) from ([A-Z]+)/)
+    loc, dx, dy, from = m.captures
     loc = vars[loc]
     from = vars[from]
 
     solver.assert(loc[0] - dx.to_i == from[0])
     solver.assert(loc[1] - dy.to_i == from[1])
-  when :between
-    loc, a, b = instruction.map { vars[it] }
+  when m = line.match(/([A-Z]+) is between ([A-Z]+) and ([A-Z]+)/)
+    loc, a, b = m.captures.map { vars[it] }
 
     solver.assert(loc[0] == ((a[0] + b[0]) / 2))
     solver.assert(loc[1] == ((a[1] + b[1]) / 2))
